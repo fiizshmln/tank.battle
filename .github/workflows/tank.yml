@@ -1,0 +1,58 @@
+# Generates the Tank Battle GIF/SVG and publishes it to the "output" branch.
+# 100% free: no secrets, no personal access token, no paid API. The only credential involved is the temporary
+# token GitHub creates automatically for every run, which is what `permissions: contents: write` unlocks.
+name: Generate Tank Battle
+
+on:
+  schedule:
+    - cron: "17 */12 * * *"      # every 12 hours (minute 17 avoids the busy top of the hour)
+  workflow_dispatch:             # manual "Run workflow" button
+  push:
+    branches: [main, master]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tank-battle
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Run tests
+        run: npm test
+
+      - name: Generate GIF and SVG
+        run: node src/index.js
+        env:
+          GITHUB_USER: ${{ github.repository_owner }}
+
+      - name: Publish to the "output" branch
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp dist/tank-battle.gif dist/tank-battle-dark.gif dist/tank-battle.svg dist/tank-battle-dark.svg "$RUNNER_TEMP/"
+          git checkout --orphan output
+          git rm -rf --quiet .
+          cp "$RUNNER_TEMP"/tank-battle*.gif "$RUNNER_TEMP"/tank-battle*.svg .
+          git add -f tank-battle.gif tank-battle-dark.gif tank-battle.svg tank-battle-dark.svg
+          git commit -q -m "chore: update tank battle"
+          git push --force origin output

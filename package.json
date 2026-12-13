@@ -1,0 +1,19 @@
+{
+  "name": "tank-battle-profile",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Animated LCD Brick Game 'Tank Battle' GIF/SVG generated from your GitHub contribution graph. 100% free, no token.",
+  "scripts": {
+    "build": "node src/index.js",
+    "mock": "node src/index.js --mock",
+    "test": "node test/sanity.mjs",
+    "doctor": "node scripts/doctor.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "gifenc": "^1.0.3"
+  }
+}
