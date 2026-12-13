@@ -14,14 +14,15 @@ It runs on GitHub Actions (free for public repositories) and only reads public G
 
 1. [Features](#1-features)
 2. [How it works](#2-how-it-works)
-3. [Quick start](#3-quick-start)
-4. [Upload to GitHub](#4-upload-to-github)
+3. [Quick start (use it on your own profile)](#3-quick-start-use-it-on-your-own-profile)
+4. [Upload to GitHub (manual route)](#4-upload-to-github-manual-route)
 5. [Show it on your profile](#5-show-it-on-your-profile)
 6. [Run it locally](#6-run-it-locally)
 7. [Configuration](#7-configuration)
 8. [Project structure](#8-project-structure)
 9. [Troubleshooting](#9-troubleshooting)
 10. [FAQ and limitations](#10-faq-and-limitations)
+11. [License and credits](#11-license-and-credits)
 
 ---
 
@@ -57,18 +58,34 @@ The workflow runs every 12 hours, on every push to `main`, and on demand.
 
 ---
 
-## 3. Quick start
+## 3. Quick start (use it on your own profile)
 
-1. Create a **public** repository on GitHub (for example `tank-battle`).
-2. Upload **the contents of this project** to it (details in [section 4](#4-upload-to-github)).
-3. Open the repository's **Actions** tab and run **Generate Tank Battle** once.
-4. Paste the snippet from [section 5](#5-show-it-on-your-profile) into your profile README.
+This takes about 5 minutes and needs **no installation, no token and no secret**. You only need a GitHub account.
 
-That is all. There is nothing to configure and no secret to create.
+1. **Copy the project to your account.** On this repository's page click the green **Use this template** button
+   and choose **Create a new repository** (or click **Fork**). Name the new repository whatever you like
+   (for example `tank-battle`), set it to **Public**, and create it.
+   Do not name it exactly like your username (see the note in [section 5](#5-show-it-on-your-profile)).
+   No template button? Use the manual route in [section 4](#4-upload-to-github-manual-route).
+2. **Enable and run the workflow.** Open the **Actions** tab of your new repository. If GitHub shows
+   *"I understand my workflows, go ahead and enable them"*, click it. Select **Generate Tank Battle**, click
+   **Run workflow**, and wait about 1 to 2 minutes for the green check mark.
+3. **Check the result.** A branch called `output` now exists. This address must show the animation
+   (replace `YOURNAME` and `YOURREPO` with your username and the exact repository name):
+   `https://raw.githubusercontent.com/YOURNAME/YOURREPO/output/tank-battle.gif`
+4. **Show it on your profile.** Paste the snippet from [section 5](#5-show-it-on-your-profile) into the `README.md`
+   of your special profile repository (`YOURNAME/YOURNAME`).
+
+From now on it updates itself every 12 hours. A run takes roughly a minute of free GitHub Actions time.
+
+> **Maintainer note:** to show the **Use this template** button on your own copy of this project, enable
+> **Settings -> General -> Template repository**.
 
 ---
 
-## 4. Upload to GitHub
+## 4. Upload to GitHub (manual route)
+
+Use this if you downloaded the project as a zip instead of using the template button.
 
 > **The most common mistake:** `package.json`, `src/` and the hidden folder `.github/` must be directly in the
 > **root** of the repository. If they end up inside an extra folder (for example `tank-profile/.github/...`),
@@ -152,16 +169,19 @@ workflows, see [Troubleshooting](#9-troubleshooting).
 ## 5. Show it on your profile
 
 Your profile README is the `README.md` of the special repository **`USERNAME/USERNAME`** (same name as your username).
-Create it if it does not exist, then paste this and replace `USERNAME` (and `tank-battle` if you used another name):
+Create it if it does not exist, then paste this. Replace `USERNAME` with your username and `tank-battle` with the
+**exact** name of your generator repository (names with dots or dashes must match character for character):
 
 ```md
 <picture>
   <source media="(prefers-color-scheme: dark)"  srcset="https://raw.githubusercontent.com/USERNAME/tank-battle/output/tank-battle-dark.gif">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/USERNAME/tank-battle/output/tank-battle.gif">
-  <img alt="Pixel tank battle" src="https://raw.githubusercontent.com/USERNAME/tank-battle/output/tank-battle.gif">
+  <img alt="Pixel tank battle" src="https://raw.githubusercontent.com/USERNAME/tank-battle/output/tank-battle.gif" width="100%">
 </picture>
 ```
 
+`width="100%"` stretches the animation to the full width of your profile column (the GIF itself is 699 px wide).
+Use `width="80%"` or a fixed number such as `width="700"` for a smaller picture.
 The picture refreshes every time the workflow runs. GitHub's image cache can delay a change by a few minutes.
 The generator repository must be **public**, otherwise the images cannot be shown on your profile.
 
@@ -319,3 +339,13 @@ GitHub profile settings. They then appear in the public graph (without details) 
 **Can I make the game longer or shorter?** Yes, change `MATCH_SECONDS` and `ROUNDS` in `CFG`. Keep GIFs under 8 MB.
 
 **Can I get the same result twice?** Run locally with `MAP_SEED=123`. On GitHub every run is a new game on purpose.
+
+---
+
+## 11. License and credits
+
+Released under the [MIT License](LICENSE). You may use, copy, modify and share it, including on your own profile.
+Please keep the license file with it.
+
+This is an independent, community project. It is not affiliated with or endorsed by GitHub.
+The visual style is inspired by LCD "Brick Game" tank games and by GitHub's own contribution graph.
